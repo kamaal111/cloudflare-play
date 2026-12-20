@@ -1,0 +1,26 @@
+wrangler.toml
+  s_c3f41b0fecd5c5::t_bf44aa65c61011 2,5-10
+  s_c3f41b0fecd5c5::t_43ba384a637abe 3-4
+  s_c3f41b0fecd5c5::t_4b6f29321c0443 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d274f59ac2dc0aa6e59ffbb416c44e9f719889ab",
+  "prompts": {},
+  "humans": {
+    "h_66e824d23aae73": {
+      "author": "Kamaal Farah <kamaal.f1@gmail.com>"
+    }
+  },
+  "sessions": {
+    "s_c3f41b0fecd5c5": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a293cb-8e36-7602-9fac-8fa65cb469c0",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Kamaal Farah <kamaal.f1@gmail.com>"
+    }
+  }
+}
