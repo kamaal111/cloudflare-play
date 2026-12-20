@@ -2,9 +2,7 @@
   "version": "7",
   "dialect": "sqlite",
   "id": "7cb2b80c-334d-4c89-8a44-d91f99af835e",
-  "prevIds": [
-    "00000000-0000-0000-0000-000000000000"
-  ],
+  "prevIds": ["00000000-0000-0000-0000-000000000000"],
   "ddl": [
     {
       "name": "users",
@@ -53,18 +51,14 @@
     {
       "table": "users",
       "name": "users_pk",
-      "columns": [
-        "id"
-      ],
+      "columns": ["id"],
       "nameExplicit": false,
       "entityType": "pks"
     },
     {
       "table": "users",
       "name": "users_email_unique",
-      "columns": [
-        "email"
-      ],
+      "columns": ["email"],
       "nameExplicit": false,
       "entityType": "uniques"
     }

@@ -5,11 +5,16 @@
     "dev": "cf dev",
     "build": "cf build",
     "deploy": "cf deploy",
+    "cf:auth": "cf auth login",
     "typecheck": "cf workers types && tsc",
     "lint": "oxlint",
     "lint:fix": "oxlint --fix",
     "fmt": "oxfmt",
-    "fmt:check": "oxfmt --check"
+    "fmt:check": "oxfmt --check",
+    "db:push": "drizzle-kit push",
+    "db:migration": "drizzle-kit generate",
+    "db:migrate": "drizzle-kit migrate",
+    "db:migrate:local": "cf d1 migrations apply 3af84f24-d475-4a6a-9882-1743a764a9b6 --local --dir drizzle --pattern 'drizzle/*/migration.sql'"
   },
   "dependencies": {
     "dotenv": "^18.0.10",

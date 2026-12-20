@@ -1,6 +1,6 @@
-import "dotenv/config";
-import { defineConfig } from "drizzle-kit";
-import z from "zod";
+import 'dotenv/config';
+import { defineConfig } from 'drizzle-kit';
+import z from 'zod';
 
 const RequiredEnvSchema = z.object({
   CLOUDFLARE_ACCOUNT_ID: z.string(),
@@ -11,10 +11,10 @@ const RequiredEnvSchema = z.object({
 const env = RequiredEnvSchema.parse(process.env);
 
 export default defineConfig({
-  out: "./drizzle",
-  schema: "./src/db/schema.ts",
-  dialect: "sqlite",
-  driver: "d1-http",
+  out: './drizzle',
+  schema: './src/db/schema.ts',
+  dialect: 'sqlite',
+  driver: 'd1-http',
   dbCredentials: {
     accountId: env.CLOUDFLARE_ACCOUNT_ID,
     databaseId: env.CLOUDFLARE_DATABASE_ID,

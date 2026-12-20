@@ -1,5 +1,0 @@
-{
-  "$schema": "./node_modules/oxfmt/configuration_schema.json",
-  "extends": ["node_modules/@kamaal111/kamaal-quality-config/dist/oxlintrc.json"],
-  "ignorePatterns": []
-}

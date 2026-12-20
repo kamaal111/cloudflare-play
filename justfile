@@ -2,7 +2,6 @@ set dotenv-load
 
 PN := "pnpm"
 PNR := PN + " run"
-PNX := PN + " exec"
 
 alias fmt := format
 
@@ -11,9 +10,17 @@ alias fmt := format
 
 dev: prepare (_pnr "dev")
 
-db-push: prepare (_pnx "drizzle-kit push")
+deploy: prepare (_pnr "deploy")
 
-db-migration: prepare (_pnx "drizzle-kit generate")
+db-push: prepare (_pnr "db:push")
+
+db-migration: prepare (_pnr "db:migration")
+
+db-migrate: prepare (_pnr "db:migrate")
+
+db-migrate-local: prepare (_pnr "db:migrate:local")
+
+cf-auth: prepare (_pnr "cf:auth")
 
 quality: prepare _quality
 
@@ -23,7 +30,12 @@ lint: prepare _lint
 
 format: _format
 
-prepare:
+wrangler-types:
+    {{ PN }} wrangler types
+
+prepare: install-node-modules wrangler-types
+
+install-node-modules:
     {{ PN }} i
 
 [parallel]
@@ -34,9 +46,6 @@ _typecheck: (_pnr "typecheck")
 _lint: (_pnr "lint")
 
 _format: prepare (_pnr "fmt")
-
-_pnx command:
-    {{ PNX }} {{ command }}
 
 _pnr command:
     {{ PNR }} {{ command }}

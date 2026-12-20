@@ -1,17 +1,17 @@
-import { defineConfig } from "cf/config";
+import { bindings, defineConfig } from 'cf/config';
 
-import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+import * as entrypoint from './src/index.ts' with { type: 'cf-worker' };
 
 export default defineConfig({
   worker: {
-    name: "cloudflare-play",
-    compatibilityDate: "2026-12-16",
+    name: 'cloudflare-play',
+    compatibilityDate: '2026-12-16',
     entrypoint,
     env: {
       // Declare bindings here with `import { bindings, defineConfig } from 'cf/config'`.
       // No options are needed for local development:
       // MY_KV: bindings.kv(),
-      // MY_DB: bindings.d1(),
+      DB: bindings.d1({ id: '3af84f24-d475-4a6a-9882-1743a764a9b6' }),
       // MY_BUCKET: bindings.r2(),
       // MY_VAR: bindings.text('my-variable'),
     },
