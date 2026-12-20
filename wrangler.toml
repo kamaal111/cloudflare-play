@@ -1,0 +1,10 @@
+name = "cloudflare-play-d1"
+main = "src/index.ts"
+compatibility_date = "2026-12-16"
+compatibility_flags = ["nodejs_compat"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "cloudflare-play-d1"
+database_id = "3af84f24-d475-4a6a-9882-1743a764a9b6"
+migrations_dir = "drizzle"
